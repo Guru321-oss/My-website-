@@ -1,0 +1,555 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Cangroo — Shop Better</title>
+<style>
+/* =========================
+   CANGROO – ALL-IN-ONE CSS
+========================= */
+:root{
+  --brandA:#ff7f50;   /* coral */
+  --brandB:#1e90ff;   /* dodger blue */
+  --ink:#1f2937;
+  --muted:#6b7280;
+  --bg:#f6f7fb;
+  --card:#ffffff;
+  --ring:rgba(2,6,23,.08);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{
+  font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+  background:var(--bg); color:var(--ink); line-height:1.55;
+}
+header{
+  position:sticky; top:0; z-index:40;
+  background:linear-gradient(90deg,var(--brandA),var(--brandB));
+  color:#fff; box-shadow:0 8px 24px var(--ring);
+}
+.nav{
+  max-width:1200px; margin:0 auto; padding:14px 16px;
+  display:flex; align-items:center; gap:12px; flex-wrap:wrap;
+}
+.brand{
+  font-weight:900; font-size:1.6rem; letter-spacing:.4px; margin-right:auto;
+  display:flex; align-items:center; gap:10px;
+}
+.logo-mark{
+  width:34px;height:34px;border-radius:10px;
+  background:conic-gradient(from 220deg at 50% 50%, var(--brandA), var(--brandB));
+  box-shadow:0 6px 18px rgba(0,0,0,.15);
+}
+.nav a{
+  color:#fff; text-decoration:none; font-weight:700; padding:8px 10px; border-radius:10px;
+}
+.nav a:hover{background:rgba(255,255,255,.15)}
+.badge{background:#fff;color:var(--brandB);padding:0 8px;border-radius:999px;margin-left:6px;font-weight:800}
+
+.search{
+  display:flex; align-items:center; gap:8px; margin-left:auto;
+  background:rgba(255,255,255,.15); padding:6px 10px; border-radius:12px;
+}
+.search input{
+  background:transparent; border:none; outline:none; color:#fff; width:180px;
+}
+.search input::placeholder{color:#eef}
+
+.container{max-width:1200px;margin:18px auto;padding:0 16px}
+
+.banner{border-radius:18px; overflow:hidden; box-shadow:0 8px 24px var(--ring); margin-bottom:18px}
+.banner img{display:block;width:100%;height:210px;object-fit:cover}
+
+.section-title{display:flex;justify-content:space-between;align-items:center;margin:6px 0 10px}
+.small{font-size:.9rem;color:var(--muted)}
+
+.grid{display:grid; gap:18px; grid-template-columns:repeat(auto-fill,minmax(220px,1fr))}
+.card{
+  background:var(--card); border-radius:16px; overflow:hidden;
+  box-shadow:0 8px 24px var(--ring); transition:transform .2s ease, box-shadow .2s ease;
+}
+.card:hover{transform:translateY(-4px); box-shadow:0 12px 30px rgba(0,0,0,.12)}
+.card img{width:100%; height:170px; object-fit:cover}
+.card .pad{padding:12px}
+.card h3{font-size:1rem; margin-bottom:6px}
+.price{font-weight:900}
+.muted{color:var(--muted)}
+
+.btn{
+  display:inline-block; border:none; outline:none; cursor:pointer;
+  padding:10px 14px; border-radius:12px; font-weight:800;
+  background:linear-gradient(90deg,var(--brandA),var(--brandB)); color:#fff;
+  box-shadow:0 6px 16px var(--ring);
+}
+.btn.secondary{background:#fff;color:var(--brandB); border:2px solid rgba(30,144,255,.2)}
+.btn.ghost{background:#fff;color:var(--ink); border:1px solid #e5e7eb}
+.btn.block{width:100%; text-align:center}
+
+.split{display:grid; gap:20px; grid-template-columns:1.1fr .9fr}
+@media (max-width:880px){.split{grid-template-columns:1fr}}
+.panel{background:var(--card); border-radius:16px; padding:16px; box-shadow:0 8px 24px var(--ring)}
+
+.stars{display:flex; gap:6px; font-size:22px; cursor:pointer; user-select:none; margin:8px 0}
+.star{filter:grayscale(1) brightness(.9)}
+.star.active{filter:none}
+.qty{
+  display:inline-flex; align-items:center; gap:8px; border:1px solid #e5e7eb; border-radius:12px; padding:6px 10px;
+}
+.qty button{background:#fff;color:var(--ink); border:none; font-weight:900; cursor:pointer}
+.qty input{width:42px; text-align:center; border:none; outline:none; background:transparent; font-weight:800}
+
+.table{width:100%; border-collapse:collapse}
+.table th,.table td{padding:12px; border-bottom:1px solid #eee; text-align:left}
+.table td:last-child{text-align:right}
+
+footer{margin-top:40px; padding:26px 16px; text-align:center; color:#555}
+.address{width:100%; padding:10px; border-radius:10px; border:1px solid #e5e7eb; margin-top:8px}
+.whatsapp{background:#25D366;color:#fff}
+</style>
+</head>
+<body>
+
+<!-- =========================
+     HEADER
+========================= -->
+<header>
+  <div class="nav">
+    <div class="brand"><span class="logo-mark"></span> Cangroo</div>
+    <a href="#home" onclick="showPage('home')">Home</a>
+    <a href="#products" onclick="showPage('products')">Products</a>
+    <a href="#about" onclick="showPage('about')">About</a>
+    <a href="#contact" onclick="showPage('contact')">Contact</a>
+    <a href="#cart" onclick="showPage('cart')">Cart <span class="badge" id="cart-count">0</span></a>
+    <div class="search">
+      <svg width="16" height="16" fill="#fff" viewBox="0 0 24 24"><path d="M21.707 20.293l-4.387-4.387A7.948 7.948 0 0018 10a8 8 0 10-8 8 7.948 7.948 0 005.906-2.68l4.387 4.387a1 1 0 001.414-1.414zM4 10a6 6 0 1112 0 6 6 0 01-12 0z"/></svg>
+      <input id="search" type="text" placeholder="Search products…" oninput="applySearch()" />
+    </div>
+  </div>
+</header>
+
+<div class="container">
+
+  <!-- =========================
+       HOME
+  ========================= -->
+  <section id="home">
+    <div class="banner">
+      <img src="https://images.unsplash.com/photo-1518544801976-3e188ea1b57c?q=80&w=1600&auto=format&fit=crop" alt="Cangroo Deals">
+    </div>
+
+    <div class="section-title">
+      <h2>Trending Now</h2>
+      <span class="small">Handpicked popular items</span>
+    </div>
+    <div class="grid" id="trendingGrid">
+      <!-- trending products injected here -->
+    </div>
+
+    <div class="banner" style="margin-top:18px">
+      <img src="https://images.unsplash.com/photo-1555529669-e69e7aa0ba9a?q=80&w=1600&auto=format&fit=crop" alt="Big Sale">
+    </div>
+  </section>
+
+  <!-- =========================
+       PRODUCTS
+  ========================= -->
+  <section id="products" style="display:none">
+    <div class="section-title">
+      <h2>All Products</h2>
+      <span class="small" id="resultCount"></span>
+    </div>
+    <div class="grid" id="productGrid"></div>
+  </section>
+
+  <!-- =========================
+       PRODUCT DETAILS
+  ========================= -->
+  <section id="product" style="display:none">
+    <div class="split">
+      <div class="panel">
+        <img id="p-img" src="" alt="" style="width:100%;border-radius:14px;max-height:420px;object-fit:cover"/>
+      </div>
+      <div class="panel">
+        <div class="small muted" id="p-sku">SKU: –</div>
+        <h2 id="p-name" style="margin:6px 0 4px"></h2>
+        <div class="price" id="p-price" style="font-size:1.25rem;margin-bottom:8px">₹0</div>
+        <p class="muted" id="p-desc" style="margin-bottom:10px"></p>
+
+        <div class="stars" id="starRow" aria-label="Rate this product">
+          <span class="star" data-v="1">★</span>
+          <span class="star" data-v="2">★</span>
+          <span class="star" data-v="3">★</span>
+          <span class="star" data-v="4">★</span>
+          <span class="star" data-v="5">★</span>
+        </div>
+        <div class="small muted" id="ratingNote">Tap stars to rate</div>
+
+        <div style="display:flex; gap:10px; flex-wrap:wrap; margin:12px 0">
+          <div class="qty">
+            <button onclick="chgQty(-1)">−</button>
+            <input id="p-qty" type="number" value="1" min="1" />
+            <button onclick="chgQty(1)">+</button>
+          </div>
+          <button class="btn" onclick="addSelectedToCart()">Add to Cart</button>
+          <button class="btn secondary" onclick="buyNowSelected()">Buy Now</button>
+          <button class="btn whatsapp" onclick="whatsappOrderSelected()">Order on WhatsApp</button>
+        </div>
+
+        <div class="small muted">Buy Now opens your UPI app to pay <b>Gururaj</b>. COD sends your order to our WhatsApp.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================
+       CART
+  ========================= -->
+  <section id="cart" style="display:none">
+    <h2 style="margin-bottom:12px">Your Cart</h2>
+    <div class="panel" style="padding:0">
+      <table class="table" id="cartTable">
+        <thead><tr><th>Item</th><th>Price</th><th>Qty</th><th></th></tr></thead>
+        <tbody id="cartBody"></tbody>
+      </table>
+    </div>
+    <div class="panel" style="margin-top:12px">
+      <div style="display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap">
+        <div>
+          <div class="small muted">Order total</div>
+          <div id="cartTotal" style="font-weight:900; font-size:1.2rem">₹0</div>
+        </div>
+        <div style="display:flex; gap:10px; flex-wrap:wrap">
+          <button class="btn ghost" onclick="codCheckout()">Cash on Delivery</button>
+          <button class="btn" onclick="upiCheckout()">Pay Now (UPI)</button>
+          <button class="btn whatsapp" onclick="whatsappOrderCart()">Order on WhatsApp</button>
+        </div>
+      </div>
+      <textarea id="addr" class="address" rows="3" placeholder="Delivery address (for COD/WhatsApp orders)"></textarea>
+    </div>
+  </section>
+
+  <!-- =========================
+       ABOUT
+  ========================= -->
+  <section id="about" style="display:none">
+    <div class="panel">
+      <h2>About Cangroo</h2>
+      <p class="small" style="margin-top:6px">Quality products at great prices. Built with love in India. Fast delivery, simple UPI payments, easy returns.</p>
+    </div>
+  </section>
+
+  <!-- =========================
+       CONTACT
+  ========================= -->
+  <section id="contact" style="display:none">
+    <div class="panel">
+      <h2>Contact Us</h2>
+      <p class="small muted" style="margin:6px 0 12px">This opens your email app with details pre-filled.</p>
+      <form onsubmit="sendEmail(); return false;">
+        <input id="c-name" class="address" placeholder="Your name" required />
+        <input id="c-mail" class="address" placeholder="Your email" type="email" required />
+        <textarea id="c-msg" class="address" rows="5" placeholder="Your message…" required></textarea>
+        <div style="margin-top:8px; display:flex; gap:10px; flex-wrap:wrap">
+          <button class="btn">Send Message</button>
+          <button class="btn ghost" type="reset">Clear</button>
+        </div>
+      </form>
+    </div>
+  </section>
+
+</div>
+
+<footer>
+  © 2025 Cangroo • All rights reserved
+</footer>
+
+<script>
+/* =========================
+   CANGROO – ALL-IN-ONE JS
+========================= */
+
+/* ---------- CONFIG ---------- */
+const UPI_ID = "8431095453-3@axl";
+const PAYEE_NAME = "Gururaj";
+const WHATSAPP_NUMBER = "918762921745"; // with country code
+const SUPPORT_EMAIL = "gurudharani936@gmail.com";
+
+/* ---------- Router ---------- */
+function showPage(page){
+  const pages = ["home","products","product","cart","about","contact"];
+  pages.forEach(p => document.getElementById(p).style.display = (p===page?"block":"none"));
+  if(page==="products"){ renderProducts(); }
+  if(page==="home"){ renderTrending(); }
+  if(page==="cart"){ renderCart(); }
+  window.scrollTo({top:0, behavior:"smooth"});
+}
+
+/* -✔️🎇🎇🎇 Product Data ---------- */
+const PRODUCTS = [
+  {id:"LAP-001", name:"ZenBook Pro 14", price:74990, img:"https://images.unsplash.com/photo-1517336714731-489689fd1ca8?q=80&w=1200&auto=format&fit=crop", desc:"Powerful ultrabook for creators and pros."},
+  {
+  id: "DOG-001",
+  name: "Pedigree Pro 20kg",
+  price: 1,
+  img: "https://supertails.com/cdn/shop/files/8906002484683_0_26a6f28c-52a4-4913-a351-32c9449877d2.jpg?v=1754045230",
+  desc: "Expert nutrition for active adult large breed dogs (18 months+), with 33% more nutrients."
+},
+  {id:"PHN-002", name:"Pixel Nova X", price:32990, img:"https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?q=80&w=1200&auto=format&fit=crop", desc:"Brilliant camera. Smooth performance."},
+  {id:"HDP-003", name:"QuietWave Headphones", price:4999, img:"https://images.unsplash.com/photo-1518441902110-5820f514bf7c?q=80&w=1200&auto=format&fit=crop", desc:"ANC over-ear with deep bass."},
+  {id:"WCH-004", name:"PulseFit Smartwatch", price:3999, img:"https://images.unsplash.com/photo-1516570161787-2fd917215a3d?q=80&w=1200&auto=format&fit=crop", desc:"Health tracking + 7-day battery."},
+  {id:"SPK-005", name:"Boom Mini Speaker", price:1799, img:"https://images.unsplash.com/photo-1519677100203-a0e668c92439?q=80&w=1200&auto=format&fit=crop", desc:"Loud, tiny, all-day play."},
+  {id:"CAM-006", name:"VlogCam 4K", price:22990, img:"https://images.unsplash.com/photo-1519183071298-a2962be96f83?q=80&w=1200&auto=format&fit=crop", desc:"4K compact vlogging camera."}
+];
+const TRENDING_IDS = ["PHN-002","HDP-003","WCH-004","SPK-005"];
+
+/* ---------- Local Storage ---------- */
+const LS_CART = "cangroo_cart";
+const LS_RATE = "cangroo_ratings";
+function saveCart(c){localStorage.setItem(LS_CART, JSON.stringify(c))}
+function readCart(){return JSON.parse(localStorage.getItem(LS_CART)||"[]")}
+function saveRatings(r){localStorage.setItem(LS_RATE, JSON.stringify(r))}
+function readRatings(){return JSON.parse(localStorage.getItem(LS_RATE)||"{}")}
+
+/* ---------- State ---------- */
+let cart = readCart();                      // [{id,name,price,qty,img}]
+let currentProduct = null;                  // product object
+let ratings = readRatings();                // {productId: 1..5}
+
+/* ---------- Header Count ---------- */
+function updateCartCount(){
+  document.getElementById("cart-count").textContent = cart.reduce((s,i)=>s+i.qty,0);
+}
+
+/* ---------- Render Trending ---------- */
+function renderTrending(){
+  const wrap = document.getElementById("trendingGrid");
+  wrap.innerHTML = "";
+  TRENDING_IDS.map(id => PRODUCTS.find(p=>p.id===id)).forEach(p=>{
+    const el = document.createElement("div");
+    el.className="card";
+    el.innerHTML = `
+      <img src="${p.img}" alt="${p.name}">
+      <div class="pad">
+        <h3>${p.name}</h3>
+        <div class="small muted">SKU: ${p.id}</div>
+        <div class="price" style="margin:6px 0">₹${p.price.toLocaleString("en-IN")}</div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap">
+          <button class="btn" onclick='viewProduct("${p.id}")'>View</button>
+          <button class="btn secondary" onclick='quickAdd("${p.id}")'>Add</button>
+        </div>
+      </div>
+    `;
+    wrap.appendChild(el);
+  });
+}
+
+/* ---------- Render Products ---------- */
+function renderProducts(){
+  const wrap = document.getElementById("productGrid");
+  const q = (document.getElementById("search").value || "").trim().toLowerCase();
+  const list = PRODUCTS.filter(p => p.name.toLowerCase().includes(q));
+  document.getElementById("resultCount").textContent = `${list.length} result${list.length!==1?'s':''}`;
+  wrap.innerHTML = "";
+  list.forEach(p => {
+    const el = document.createElement("div");
+    el.className="card";
+    el.innerHTML = `
+      <img src="${p.img}" alt="${p.name}">
+      <div class="pad">
+        <h3>${p.name}</h3>
+        <div class="small muted">SKU: ${p.id}</div>
+        <div class="price" style="margin:6px 0">₹${p.price.toLocaleString("en-IN")}</div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap">
+          <button class="btn" onclick='viewProduct("${p.id}")'>View</button>
+          <button class="btn secondary" onclick='quickAdd("${p.id}")'>Add</button>
+        </div>
+      </div>
+    `;
+    wrap.appendChild(el);
+  });
+}
+
+/* ---------- Search ---------- */
+function applySearch(){
+  const onProducts = document.getElementById("products").style.display!=="none";
+  if(!onProducts) showPage("products"); else renderProducts();
+}
+
+/* ---------- Product Details ---------- */
+function viewProduct(id){
+  const p = PRODUCTS.find(x=>x.id===id);
+  currentProduct = {...p, qty:1};
+  document.getElementById("p-img").src = p.img;
+  document.getElementById("p-name").textContent = p.name;
+  document.getElementById("p-price").textContent = "₹"+p.price.toLocaleString("en-IN");
+  document.getElementById("p-desc").textContent = p.desc;
+  document.getElementById("p-sku").textContent = "SKU: "+p.id;
+  document.getElementById("p-qty").value = 1;
+
+  // load rating
+  const r = ratings[p.id] || 0;
+  paintStars(r);
+  document.getElementById("ratingNote").textContent = r?`Your rating: ${r}★`:"Tap stars to rate";
+
+  showPage("product");
+}
+
+function chgQty(delta){
+  const box = document.getElementById("p-qty");
+  let v = parseInt(box.value||"1",10) + delta;
+  if(v<1) v=1;
+  box.value = v;
+  if(currentProduct) currentProduct.qty = v;
+}
+
+function addSelectedToCart(){
+  if(!currentProduct) return;
+  pushToCart(currentProduct);
+  alert("Added to cart ✓");
+  updateCartCount();
+}
+
+function buyNowSelected(){
+  if(!currentProduct) return;
+  const qty = parseInt(document.getElementById("p-qty").value||"1",10);
+  const amount = currentProduct.price * qty;
+  // Choice dialog
+  if(confirm("OK = Pay Now (UPI)\nCancel = Cash on Delivery")){
+    openUPI(amount, `${currentProduct.name} x${qty}`);
+  }else{
+    // COD via WhatsApp prompt for address
+    whatsappOrderSelected();
+  }
+}
+
+function whatsappOrderSelected(){
+  if(!currentProduct) return;
+  const qty = parseInt(document.getElementById("p-qty").value||"1",10);
+  const addr = prompt("Enter delivery address for COD (you can edit in WhatsApp too):","");
+  const msg = `COD Order – Cangroo%0AProduct: ${encodeURIComponent(currentProduct.name)}%0ASKU: ${encodeURIComponent(currentProduct.id)}%0AQty: ${qty}%0AAmount: ₹${currentProduct.price*qty}%0AAddress: ${encodeURIComponent(addr||"")}`;
+  window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${msg}`, "_blank");
+}
+
+/* ---------- Cart Ops ---------- */
+function pushToCart({id,name,price,img,qty}){
+  const ix = cart.findIndex(i=>i.id===id);
+  if(ix>=0){cart[ix].qty += qty||1;} else cart.push({id,name,price,img,qty:qty||1});
+  saveCart(cart);
+}
+
+function quickAdd(id){
+  const p = PRODUCTS.find(x=>x.id===id);
+  pushToCart({...p, qty:1});
+  updateCartCount();
+}
+
+function renderCart(){
+  const body = document.getElementById("cartBody");
+  body.innerHTML = "";
+  let total = 0;
+
+  cart.forEach((it, idx)=>{
+    const line = document.createElement("tr");
+    line.innerHTML = `
+      <td>
+        <div style="display:flex; gap:10px; align-items:center">
+          <img src="${it.img}" alt="${it.name}" style="width:54px;height:54px;object-fit:cover;border-radius:10px">
+          <div>
+            <div style="font-weight:700">${it.name}</div>
+            <div class="small muted">${it.id}</div>
+          </div>
+        </div>
+      </td>
+      <td>₹${it.price.toLocaleString("en-IN")}</td>
+      <td style="min-width:120px">
+        <div class="qty" style="margin-left:auto">
+          <button onclick="dec(${idx})">−</button>
+          <input value="${it.qty}" oninput="setQty(${idx}, this.value)" />
+          <button onclick="inc(${idx})">+</button>
+        </div>
+      </td>
+      <td><button class="btn ghost" onclick="rem(${idx})">Remove</button></td>
+    `;
+    body.appendChild(line);
+    total += it.price * it.qty;
+  });
+
+  document.getElementById("cartTotal").textContent = "₹"+ total.toLocaleString("en-IN");
+  updateCartCount();
+}
+
+function inc(i){cart[i].qty++; saveCart(cart); renderCart()}
+function dec(i){cart[i].qty=Math.max(1,cart[i].qty-1); saveCart(cart); renderCart()}
+function setQty(i,v){let n=parseInt(v||"1",10); if(isNaN(n)||n<1) n=1; cart[i].qty=n; saveCart(cart); renderCart()}
+function rem(i){cart.splice(i,1); saveCart(cart); renderCart()}
+
+/* ---------- Checkout ---------- */
+function totalAmount(){return cart.reduce((s,i)=>s+i.price*i.qty,0)}
+
+function upiCheckout(){
+  const amt = totalAmount();
+  if(amt<=0){alert("Your cart is empty."); return;}
+  openUPI(amt, "Cangroo Cart Payment");
+}
+
+function codCheckout(){
+  if(cart.length===0){alert("Your cart is empty."); return;}
+  const addr = document.getElementById("addr").value.trim();
+  if(!addr && !confirm("No address entered. Proceed to WhatsApp to share address?")) return;
+  const summary = cart.map(i=>`${i.name} x${i.qty} (₹${i.price*i.qty})`).join("%0A");
+  const msg = `COD Order – Cangroo%0A${summary}%0ATotal: ₹${totalAmount()}%0AAddress: ${encodeURIComponent(addr||"")}`;
+  window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${msg}`, "_blank");
+}
+
+function whatsappOrderCart(){
+  if(cart.length===0){alert("Your cart is empty."); return;}
+  codCheckout();
+}
+
+/* ---------- UPI Deep Link ---------- */
+function openUPI(amount, note="Cangroo Order"){
+  const am = Math.max(1, Math.round(amount));             // integer rupees
+  const tn = encodeURIComponent(note);
+  const pn = encodeURIComponent(PAYEE_NAME);
+  const tr = "CG"+Date.now();                              // transaction reference
+  const url = `upi://pay?pa=${encodeURIComponent(UPI_ID)}&pn=${pn}&am=${am}&tn=${tn}&tr=${tr}&cu=INR`;
+  window.location.href = url; // On mobile, opens UPI app
+}
+
+/* ---------- Ratings ---------- */
+(function setupStars(){
+  const row = document.getElementById("starRow");
+  row.querySelectorAll(".star").forEach(st=>{
+    st.addEventListener("click", ()=>{
+      if(!currentProduct) return;
+      const v = parseInt(st.dataset.v,10);
+      ratings[currentProduct.id] = v; saveRatings(ratings);
+      paintStars(v);
+      document.getElementById("ratingNote").textContent = `Your rating: ${v}★`;
+    });
+  });
+})();
+function paintStars(v){
+  document.querySelectorAll("#starRow .star").forEach(s=>{
+    s.classList.toggle("active", parseInt(s.dataset.v,10) <= v);
+  });
+}
+
+/* ---------- Contact (mailto) ---------- */
+function sendEmail(){
+  const n = document.getElementById("c-name").value.trim();
+  const e = document.getElementById("c-mail").value.trim();
+  const m = document.getElementById("c-msg").value.trim();
+  const subj = encodeURIComponent(`Message from ${n} (Cangroo)`);
+  const body = encodeURIComponent(`${m}\n\nSender: ${n}\nEmail: ${e}`);
+  window.location.href = `mailto:${SUPPORT_EMAIL}?subject=${subj}&body=${body}`;
+}
+
+/* ---------- Boot ---------- */
+document.addEventListener("DOMContentLoaded", ()=>{
+  updateCartCount();
+  renderTrending();
+});
+</script>
+</body>
+</html>
